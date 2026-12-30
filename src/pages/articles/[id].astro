@@ -20,6 +20,37 @@ const rentToolArticles = new Set(['moving-in-together-money-rules','love-is-not-
 const showRentTool = rentToolArticles.has(entry.id);
 const showBudgetTool = entry.id === '7-habits-couples-build-wealth';
 const showDebtTool = entry.id === 'marrying-someone-with-100k-debt';
+const furtherTools: Record<string, { title: string; summary: string; path: string }[]> = {
+  'before-baby-financial-plan': [
+    { title: 'Stay-at-home parent calculator', summary: 'Compare take-home income with childcare and work costs.', path: '/tools/stay-at-home-parent-calculator' },
+    { title: 'Maternity leave and career break calculator', summary: 'Model paid leave, forgone wages and retirement contributions.', path: '/tools/career-break-maternity-leave-calculator' },
+    { title: 'Cost of raising a child calculator', summary: 'Estimate a flexible budget from birth through age 18.', path: '/tools/cost-of-raising-a-child-calculator' }
+  ],
+  'financial-freedom-as-a-couple': [
+    { title: 'Couples FIRE calculator', summary: 'Calculate a financial independence target and a possible savings timeline.', path: '/tools/couples-fire-calculator' },
+    { title: 'Shared budget calculator', summary: 'Explore a Mine, Yours, Ours savings arrangement.', path: '/tools/mine-yours-ours-budget-calculator' }
+  ],
+  'joint-or-separate-accounts-marriage': [
+    { title: 'Mine, Yours, Ours budget calculator', summary: 'Compare contributions to a shared household account.', path: '/tools/mine-yours-ours-budget-calculator' },
+    { title: 'Marriage tax estimator', summary: 'Explore illustrative 2026 US federal filing outcomes.', path: '/tools/marriage-tax-calculator' }
+  ],
+  'moving-in-together-money-rules': [
+    { title: 'Three-account couples budget', summary: 'Set up bills, shared goals and personal spending after choosing a rent split.', path: '/tools/mine-yours-ours-budget-calculator' }
+  ],
+  'marrying-someone-with-100k-debt': [
+    { title: 'Prenup and property law scenario simulator', summary: 'Learn how different illustrative property arrangements compare.', path: '/tools/prenup-vs-property-law-simulator' }
+  ],
+  '7-habits-couples-build-wealth': [
+    { title: 'Couples FIRE roadmap', summary: 'Turn your shared savings habit into an illustrative financial independence plan.', path: '/tools/couples-fire-calculator' }
+  ],
+  '50-30-20-budget-rule': [
+    { title: 'Mine, Yours, Ours budget calculator', summary: 'Apply a shared-budget approach to two incomes.', path: '/tools/mine-yours-ours-budget-calculator' }
+  ],
+  'love-is-not-a-financial-plan': [
+    { title: 'Couples budget allocator', summary: 'Put the conversation about shared expenses into practice.', path: '/tools/mine-yours-ours-budget-calculator' }
+  ]
+};
+const recommendedTools = furtherTools[entry.id] ?? [];
 const published = new Intl.DateTimeFormat('en-US', { year:'numeric', month:'long', day:'numeric' }).format(d.pubDate);
 const categoryLabel = d.category.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const canonical = new URL(`/articles/${entry.id}`, Astro.site);
@@ -53,7 +84,7 @@ const articleSchema = {
 <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 {showDrafts && d.draft && <div class="preview-bar">Draft preview. This article is not approved for publication and is marked noindex.</div>}
 <section class="article-hero"><div class="container"><span class="eyebrow">DollarAngle {d.franchise}</span><h1>{d.title}</h1><p class="article-deck">{d.description}</p><div class="article-meta"><span>By {editor.name}</span><span class="meta-separator" aria-hidden="true">·</span><span>{published}</span><span class="meta-separator" aria-hidden="true">·</span><span>{d.readTime}</span><span class="meta-separator" aria-hidden="true">·</span><span>{categoryLabel}</span></div></div></section>
-<section class="section" style="padding-top:10px"><div class="container article-layout"><ShareMenu url={canonical.href} title={d.title} /><article class="article-body">{d.keyTakeaway && <blockquote><strong>The DollarAngle</strong><br />{d.keyTakeaway}</blockquote>}<Content />{showRentTool && <section class="inline-money-tool" aria-label="Interactive rent and bills calculator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Try it together: Split your shared bills</h2><p>Use your own income and expense amounts below. Your numbers stay in your browser without creating an account.</p><RentSplitter compact /><p class="tool-full-link"><a href="/tools/rent-split-calculator">See the full guide to proportional rent splitting →</a></p></section>}{showBudgetTool && <section class="inline-money-tool" aria-label="Interactive Mine Yours Ours budget calculator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Build your shared money system</h2><p>Try the Mine, Yours, Ours approach without leaving this article.</p><HybridBudgetAllocator compact /><p class="tool-full-link"><a href="/tools/mine-yours-ours-budget-calculator">Explore the complete three-account budgeting guide →</a></p></section>}{showDebtTool && <section class="inline-money-tool" aria-label="Couples debt payoff simulator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Explore a debt-free timeline together</h2><p>Add each partner’s debts and compare repayment strategies without leaving this article.</p><CouplesDebtPayoff compact /><p class="tool-full-link"><a href="/tools/couples-debt-payoff-calculator">Read the complete debt payoff guide →</a></p></section>}<AuthorBox editor={editor} /><div class="disclaimer"><strong>Financial education disclaimer:</strong> DollarAngle provides financial education, news and commentary for informational purposes only. Nothing here constitutes personalized financial, investment, tax or legal advice. Investing involves risk, including possible loss of principal. Consider your own circumstances and, where appropriate, consult a qualified professional.</div></article><aside class="sidebar"><h2>In this article</h2>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}<h2 style="margin-top:26px">Editorial standard</h2><p style="font-size:.86rem;color:#64748b">We separate factual claims from interpretation and show risks alongside opportunities.</p><a href="/editorial-policy" style="color:#059669">Read our policy →</a></aside></div></section>
+<section class="section" style="padding-top:10px"><div class="container article-layout"><ShareMenu url={canonical.href} title={d.title} /><article class="article-body">{d.keyTakeaway && <blockquote><strong>The DollarAngle</strong><br />{d.keyTakeaway}</blockquote>}<Content />{showRentTool && <section class="inline-money-tool" aria-label="Interactive rent and bills calculator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Try it together: Split your shared bills</h2><p>Use your own income and expense amounts below. Your numbers stay in your browser without creating an account.</p><RentSplitter compact /><p class="tool-full-link"><a href="/tools/rent-split-calculator">See the full guide to proportional rent splitting →</a></p></section>}{showBudgetTool && <section class="inline-money-tool" aria-label="Interactive Mine Yours Ours budget calculator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Build your shared money system</h2><p>Try the Mine, Yours, Ours approach without leaving this article.</p><HybridBudgetAllocator compact /><p class="tool-full-link"><a href="/tools/mine-yours-ours-budget-calculator">Explore the complete three-account budgeting guide →</a></p></section>}{showDebtTool && <section class="inline-money-tool" aria-label="Couples debt payoff simulator"><div class="tool-embed-intro"><span class="tool-embed-kicker">PUT IT INTO PRACTICE · INTERACTIVE</span><span class="tool-embed-arrow" aria-hidden="true">↗</span></div><h2>Explore a debt-free timeline together</h2><p>Add each partner’s debts and compare repayment strategies without leaving this article.</p><CouplesDebtPayoff compact /><p class="tool-full-link"><a href="/tools/couples-debt-payoff-calculator">Read the complete debt payoff guide →</a></p></section>}{recommendedTools.length>0 && <section class="related-calculators" aria-labelledby="related-calculators-title"><span class="related-calculators-label">MAKE IT PRACTICAL</span><h2 id="related-calculators-title">Useful calculators for this decision</h2><p>Use the numbers from your own household to explore the tradeoffs discussed above.</p><ul>{recommendedTools.map(tool=><li><a href={tool.path}><strong>{tool.title} <span aria-hidden="true">↗</span></strong><span>{tool.summary}</span></a></li>)}</ul></section>}<AuthorBox editor={editor} /><div class="disclaimer"><strong>Financial education disclaimer:</strong> DollarAngle provides financial education, news and commentary for informational purposes only. Nothing here constitutes personalized financial, investment, tax or legal advice. Investing involves risk, including possible loss of principal. Consider your own circumstances and, where appropriate, consult a qualified professional.</div></article><aside class="sidebar"><h2>In this article</h2>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}<h2 style="margin-top:26px">Editorial standard</h2><p style="font-size:.86rem;color:#64748b">We separate factual claims from interpretation and show risks alongside opportunities.</p><a href="/editorial-policy" style="color:#059669">Read our policy →</a></aside></div></section>
 {['marrying-someone-with-100k-debt', '7-habits-couples-build-wealth'].includes(entry.id) && <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.article-body input[type="checkbox"]').forEach((checkbox) => {
@@ -78,4 +109,15 @@ const articleSchema = {
 .inline-money-tool .tool-full-link a{display:inline-block;color:#075c47;font-weight:850;text-underline-offset:4px}
 .inline-money-tool :is(.rent-tool,.budget-tool,.debt-tool){box-shadow:0 10px 25px #0a4e3510}
 @media(max-width:720px){.inline-money-tool{margin:32px -8px;padding:15px}}
+</style>
+<style>
+.related-calculators{font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#f5faf6;border:1px solid #d0e6d5;border-radius:15px;padding:clamp(18px,3vw,28px);margin:42px 0}
+.related-calculators-label{font-size:.69rem;font-weight:850;color:#087c61;letter-spacing:.12em}
+.related-calculators h2{font:700 clamp(1.5rem,2.5vw,2rem)/1.16 Georgia,Cambria,serif;letter-spacing:-.035em;color:#123e2d;margin:11px 0}
+.related-calculators>p{font-size:.86rem;line-height:1.6;color:#5c7565}
+.related-calculators ul{list-style:none;padding:0;margin:19px 0 0;display:grid;gap:10px}
+.related-calculators li a{display:grid;gap:5px;padding:15px;border:1px solid #d8e7dc;border-radius:10px;background:white;text-decoration:none;color:#143e2b;transition:border-color .18s}
+.related-calculators li a:hover{border-color:#40a27b}
+.related-calculators li strong{font-size:.87rem}.related-calculators li strong span{color:#087c61}
+.related-calculators li a>span{color:#607767;font-size:.78rem;line-height:1.55}
 </style>
