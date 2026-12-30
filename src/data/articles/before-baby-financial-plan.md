@@ -32,6 +32,18 @@ Meanwhile, the biggest questions might still be unanswered.
 
 Preparing for a baby is about much more than shopping. The most important financial decisions often involve income, care, protection and the plan for when nobody has slept properly.
 
+## New-parent financial checklist: five numbers to gather
+
+Before you build your baby budget, collect these figures rather than relying on average costs from the internet:
+
+- **Paid leave:** how many weeks each parent is actually paid, and at what percentage of normal income.
+- **Income gap:** how much take-home pay may be missing during leave or reduced hours.
+- **Childcare quote:** the monthly price and deposit from a real provider in your area, including any waitlist timing.
+- **Medical expenses:** the deductible, out-of-pocket maximum or relevant local healthcare costs you might face.
+- **Cash buffer:** how many months of essential spending your current accessible savings would cover.
+
+Use these numbers in the sections below to create a plan for your household. The precise benefits, prices and insurance rules depend on your location and coverage.
+
 ![Baby items laid out in preparation for a new arrival](https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1400&q=85)
 
 ## 1. Build a leave budget around confirmed benefits, not assumptions
