@@ -9,7 +9,7 @@ const faqs=[
 ];
 const schema={'@context':'https://schema.org','@type':'WebApplication',name:'Mine Yours Ours Couples Budget Calculator',url:'https://dollarangle.com/tools/mine-yours-ours-budget-calculator',operatingSystem:'Any',applicationCategory:'FinanceApplication',isAccessibleForFree:true,description:'Free couples budget planner for dividing income between two personal accounts and one joint account.'};
 ---
-<BaseLayout title="Mine, Yours, Ours Budget Calculator for Couples | DollarAngle" description="Plan a three-account couples budget. Calculate personal allowances, joint bill transfers and shared savings with free Mine, Yours, Ours budgeting tools.">
+<BaseLayout title="Couples Budget Calculator: Mine, Yours, Ours | DollarAngle" description="Build a couples budget with shared bills, savings and personal allowances. Compare income-based transfers with equal spending money using a free calculator.">
 <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
 <div class="container tool-page">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools">Money Tools</a> › Mine, Yours, Ours Budget</nav>
@@ -19,6 +19,7 @@ const schema={'@context':'https://schema.org','@type':'WebApplication',name:'Min
 <h2>How does the Mine, Yours, Ours method work?</h2><p>The three-account approach separates individual spending from shared responsibilities. Each partner receives income into a personal account and transfers an agreed contribution to the joint account. The joint account covers household expenses and shared goals.</p>
 <h2>Equal percentages or equal spending money?</h2><p><strong>Equal percentage of income remaining:</strong> both contribute toward joint expenses and savings in proportion to take-home pay. Each keeps the same percentage of their income.</p><p><strong>Equal personal dollar allowance:</strong> after meeting joint requirements, both keep the same personal amount. This can ask the higher earner to contribute much more to the joint account; if one earner cannot fund the resulting transfer, the calculator flags the plan as infeasible.</p>
 <h2>Worked example</h2><p>Partner A brings home $6,000 per month, Partner B $4,000, and the couple needs $5,000 for joint bills and savings. Proportional contributions are $3,000 and $2,000, leaving $3,000 and $2,000 for personal accounts. If they prefer equal personal allowances, each keeps $2,500 and contributes $3,500 and $1,500 respectively.</p>
+<h2>More help setting up shared finances</h2><p>If you are deciding whether to use joint or separate bank accounts, read our <a href="/articles/joint-or-separate-accounts-marriage">guide to joint versus separate money in marriage</a>. For an earlier conversation, see the <a href="/articles/moving-in-together-money-rules">money rules couples should agree on before moving in</a>.</p>
 <h2>Frequently asked questions</h2>{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
 <p class="disclaimer">Educational illustration only. This tool does not connect to banks, recommend particular accounts or provide individualized financial advice. Agree on personal obligations, emergency reserves and any other expenses outside the joint budget.</p>
 </article></div>
