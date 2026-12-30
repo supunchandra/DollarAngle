@@ -142,6 +142,15 @@ const tools = [
    </div>
    <p class="empty" data-tools-empty hidden>No tools match this category.</p>
   </section>
+  <section class="container choose-tool" aria-labelledby="choose-tool-heading">
+    <div class="choose-tool-header"><span class="section-kicker">START WITH YOUR QUESTION</span><h2 id="choose-tool-heading">Not sure which money calculator you need?</h2><p>Start with the decision in front of you. Each tool lets you change the assumptions and compare outcomes, without creating an account.</p></div>
+    <div class="choose-tool-grid">
+      <div><h3>We earn different salaries. How should we split bills?</h3><p>Compare an equal 50/50 arrangement with an income-proportional split. A higher salary does not automatically mean a couple must choose one method.</p><a href="/tools/rent-split-calculator">Compare fair rent splitting methods <span aria-hidden="true">↗</span></a></div>
+      <div><h3>Can we afford childcare or a career break?</h3><p>Explore take-home income after estimated deductions, work-related costs and childcare. Model time off separately to understand the retirement contribution tradeoff.</p><a href="/tools/stay-at-home-parent-calculator">Compare childcare and working costs <span aria-hidden="true">↗</span></a></div>
+      <div><h3>How quickly could we pay off our debts?</h3><p>Enter balances, interest rates and payment budgets to compare debt avalanche and snowball strategies. These are illustrative timelines, not lender quotes.</p><a href="/tools/couples-debt-payoff-calculator">Plan a debt-free timeline <span aria-hidden="true">↗</span></a></div>
+      <div><h3>How much would we need for financial independence?</h3><p>Use combined income, spending, investments and a withdrawal-rate assumption to estimate a target. Investment returns and future outcomes aren't guaranteed.</p><a href="/tools/couples-fire-calculator">Explore the couples FIRE roadmap <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
   <section class="container why"><div class="why-inner"><div><span class="section-kicker">WHY DOLLARANGLE?</span><h2>Less guessing.<br/>More living.</h2><p>Useful financial tools should be straightforward, transparent about assumptions and available without an email gate.</p></div><div class="why-points"><div><span>01</span><div><strong>Useful right away</strong><p>Change the numbers and see your plan take shape.</p></div></div><div><span>02</span><div><strong>Made for real conversations</strong><p>Explore decisions together with your partner or family.</p></div></div><div><span>03</span><div><strong>No signup required</strong><p>All 10 calculators are free to explore.</p></div></div></div></div></section>
  </div>
 </BaseLayout>
@@ -167,3 +176,7 @@ const tools = [
 @media(max-width:900px){.tool-card-v2{grid-column:span 6}.tool-card-v2.is-featured,.tool-card-v2.is-spotlight{grid-column:span 12}.tool-card-v2.is-featured .v2-visual{width:38%}}@media(max-width:610px){.tools-grid-v2{display:grid;grid-template-columns:1fr}.tool-card-v2,.tool-card-v2.is-featured,.tool-card-v2.is-spotlight{grid-column:1;min-height:300px}.tool-card-v2.is-featured .v2-visual{position:relative;width:100%;right:auto;bottom:auto}.tool-card-v2.is-featured .mock-split{max-width:240px}.hero-art{transform:none}.hero-grid-tools{min-height:unset}}@media(prefers-reduced-motion:reduce){.tool-card-v2 .card-go{transition:none}}
 </style>
 <style>.filter-status{font-size:.76rem;font-weight:750;color:#547666;margin:-6px 0 14px}</style>
+<style>
+.choose-tool{padding:6px 0 84px}.choose-tool-header{max-width:780px}.choose-tool-header h2{font:700 clamp(2rem,4vw,3.25rem)/1.1 Georgia,Cambria,serif;letter-spacing:-.05em;color:#173f2e;margin:12px 0}.choose-tool-header p{color:#5c7566;line-height:1.7;font-size:.95rem;max-width:660px}
+.choose-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}.choose-tool-grid>div{border-top:2px solid #0f7559;background:#f3faf5;padding:24px 24px 27px;border-radius:0 0 10px 10px}.choose-tool-grid h3{font-size:1.12rem;letter-spacing:-.02em;color:#173d2c;margin:0 0 10px}.choose-tool-grid p{font-size:.83rem;line-height:1.65;color:#5d7767}.choose-tool-grid a{display:inline-block;color:#06674d;font-size:.83rem;font-weight:800;margin-top:8px;text-underline-offset:3px;text-decoration:underline}.choose-tool-grid a:hover{color:#034d3a}@media(max-width:650px){.choose-tool-grid{grid-template-columns:1fr}.choose-tool{padding-bottom:53px}}
+</style>
