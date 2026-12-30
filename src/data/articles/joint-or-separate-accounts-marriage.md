@@ -37,6 +37,18 @@ The argument sounds like a debate about bank accounts. Usually, it is about secu
 
 There is no universal banking arrangement that makes a marriage healthy. There are three common systems, each with tradeoffs.
 
+## Should married couples have separate bank accounts?
+
+**Yes, separate accounts can be a workable choice for married couples.** Other couples prefer joint accounts, while many use both. The practical questions are whether shared bills are funded, both partners can access money they need, and each person understands the household's financial situation. Keeping accounts separate does not automatically separate assets or debts for legal purposes; those rules depend on where you live.
+
+| Arrangement | How shared costs are paid | Main consideration |
+| --- | --- | --- |
+| Joint accounts | Bills and savings come from a shared pool | Agree on personal spending freedom and access. |
+| Separate accounts | Each partner pays agreed bills or transfers their share | Review fairness when earnings or caregiving change. |
+| Hybrid accounts | Both transfer to a joint account and keep personal accounts | Choose contributions and revisit them regularly. |
+
+The sections below explain where each setup can help, and when it can cause problems.
+
 ![vitaly-gariev-mYFWPgZqz0E-unsplash.jpg](/article-assets/vitaly-gariev-myfwpgzqz0e-unsplash-2.jpg)
 
 
